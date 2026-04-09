@@ -1,0 +1,111 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environments
+.env
+.venv
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Environment variables
+.env.*
+!.env.example
+
+# Python packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Logs
+*.log
+
+# FastAPI specific
+*.sqlite3
+*.db
+
+# Uvicorn / Gunicorn
+*.pid
+*.sock
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Migrations (optional - depends on your workflow)
+# alembic/versions/
+
+# Docker
+*.tar
+*.gz
+
+# MyPy
+.mypy_cache/
+
+# Ruff / lint
+.ruff_cache/
+
+# Pyright
+.pyright/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+
+# Coverage reports
+coverage/
+
+# Static files (if generated)
+staticfiles/
+
+# Media uploads (if applicable)
+media/
+
+# Secrets
+secrets.json
