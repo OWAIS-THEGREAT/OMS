@@ -8,7 +8,7 @@ from app.services.order_service import OrderService
 router = APIRouter(prefix="/orders", tags=["Orders"])
 
 
-@router.post("/")
+@router.post("")
 async def create_order(
     order: OrderCreate,
     user_id: str = Header(...),

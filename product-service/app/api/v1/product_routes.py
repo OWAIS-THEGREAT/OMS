@@ -8,7 +8,7 @@ from app.services.product_service import ProductService
 router = APIRouter(prefix="/products", tags=["Products"])
 
 
-@router.post("/", response_model=ProductResponse)
+@router.post("", response_model=ProductResponse)
 async def create_product(
     product: ProductCreate,
     db: AsyncSession = Depends(get_db)
@@ -16,7 +16,7 @@ async def create_product(
     return await ProductService.create_product(db, product)
 
 
-@router.get("/", response_model=list[ProductResponse])
+@router.get("", response_model=list[ProductResponse])
 async def get_products(db: AsyncSession = Depends(get_db)):
     return await ProductService.get_products(db)
 

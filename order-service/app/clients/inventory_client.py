@@ -1,6 +1,6 @@
 import httpx
 
-INVENTORY_SERVICE_URL = "http://localhost:8002"
+INVENTORY_SERVICE_URL = "http://localhost:8004"
 
 
 class InventoryClient:

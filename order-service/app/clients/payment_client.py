@@ -1,5 +1,5 @@
 import httpx
-PAYMENT_SERVICE_URL = "http://localhost:8006"
+PAYMENT_SERVICE_URL = "http://localhost:8005"
 
 
 class PaymentClient:

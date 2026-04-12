@@ -1,6 +1,6 @@
 import httpx
 
-PRODUCT_SERVICE_URL = "http://localhost:8003" 
+PRODUCT_SERVICE_URL = "http://localhost:8002" 
 
 
 class ProductClient:
