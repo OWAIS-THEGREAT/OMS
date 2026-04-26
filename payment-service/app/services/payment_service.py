@@ -19,7 +19,7 @@ class PaymentService:
             return 
         
 
-        status = PaymentStatus.FAILED
+        status = PaymentStatus.SUCCESS
 
         payment = Payment(
             order_id=data.order_id,
