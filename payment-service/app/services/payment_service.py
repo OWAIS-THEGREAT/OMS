@@ -7,11 +7,6 @@ class PaymentService:
 
     @staticmethod
     async def process_payment(db, data):
-
-        # Step 1: Check idempotency'
-        print('-'*70)
-        print("hello world1")
-        print('-'*70)
         
         result = await db.execute(
             select(Payment).where(
@@ -21,9 +16,10 @@ class PaymentService:
         existing = result.scalar_one_or_none()
 
         if existing:
-            return existing
+            return 
+        
 
-        status = PaymentStatus.SUCCESS
+        status = PaymentStatus.FAILED
 
         payment = Payment(
             order_id=data.order_id,

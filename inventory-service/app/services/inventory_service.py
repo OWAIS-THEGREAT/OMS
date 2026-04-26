@@ -7,8 +7,6 @@ class InventoryService:
 
     @staticmethod
     async def reserve_stock(db: AsyncSession, product_id: str, quantity: int):
-        
-        print(f'-----------{product_id}----------{quantity}')
 
         result = await db.execute(
             update(Inventory)

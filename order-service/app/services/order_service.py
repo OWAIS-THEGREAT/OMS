@@ -4,6 +4,8 @@ from app.db.models.order import Order
 from app.db.models.order_item import OrderItem
 from app.db.enums.order_status import OrderStatus
 from app.clients.payment_client import PaymentClient
+import json
+from app.core.rabbitmq import RabbitMQ
 
 
 class OrderService:
@@ -15,9 +17,6 @@ class OrderService:
             order_items = []
 
             # Step 1: Validate + calculate
-            print('-'*70)
-            print("hello world1")
-            print('-'*70)
             for item in order_data.items:
                 product = await ProductClient.get_product(item.product_id)
 
@@ -32,33 +31,6 @@ class OrderService:
                     "quantity": item.quantity,
                     "price": price
                 })
-            
-            print('-'*70)
-            print("hello world2")
-            print('-'*70)
-
-            # Step 2: Reserve inventory
-            reserved_items = []
-            for item in order_items:
-                success = await InventoryClient.reserve(
-                    item["product_id"],
-                    item["quantity"]
-                )
-                
-                if not success:
-                    # rollback previous reservations
-                    for r in reserved_items:
-                        await InventoryClient.release(
-                            r["product_id"],
-                            r["quantity"]
-                        )
-                    raise Exception("Inventory reservation failed")
-
-                reserved_items.append(item)
-            
-            print('-'*70)
-            print("hello world3")
-            print('-'*70)
 
             # Step 3: Create order
             order = Order(
@@ -80,34 +52,21 @@ class OrderService:
                         price_at_time=item["price"]
                     )
                 )
-            
-            
-            print('-'*70)
-            print("hello world4")
-            print('-'*70)
-
-            payment = await PaymentClient.pay(order.id, order.total_amount)
-            
-            print('-'*70)
-            print("hello world5")
-            print('-'*70)
-
-            if payment["status"] != "success":
-                raise Exception("Payment failed")
-
-            order.status = OrderStatus.PAID
-
 
             db.add_all(db_items)
             await db.commit()
+            
+            event = {
+                "order_id": order.id,
+                "user_id": user_id,
+                "items": order_items
+            }
+
+            await RabbitMQ.publish(
+                "order_created",
+                json.dumps(event)
+            )
 
             return order
         except Exception as e:
-            for item in reserved_items:
-                await InventoryClient.release(
-                    item["product_id"],
-                    item["quantity"]
-                )
-
-            order.status = OrderStatus.FAILED
             raise e
